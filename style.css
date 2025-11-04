@@ -1,0 +1,227 @@
+@charset "utf-8";
+
+:root {
+  /* primary */
+  --very-dark-magenta: hsl(300, 43%, 22%);
+  --soft-pink: hsl(333, 80%, 67%);
+
+  /* neutral */
+  --dark-grayish-magenta: hsl(303, 10%, 53%);
+  --light-grayish-Magenta: hsl(300, 24%, 96%);
+  --white: hsl(0, 0%, 100%);
+
+  /* font */
+  --ff: "League Spartan", system-ui, sans-serif;
+
+  /* font-size */
+  --fs: 15px;
+}
+
+/* reset */
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+body,
+h1,
+p,
+ul {
+  margin: 0;
+}
+
+html,
+body {
+  height: 100%;
+}
+
+body {
+  padding: 2rem;
+  background: var(--white);
+  font-family: var(--ff);
+}
+
+img {
+  max-width: 100%;
+  display: block;
+}
+
+ul {
+  list-style: none;
+  padding-left: 0;
+}
+
+/* layout */
+
+.wrap {
+  min-height: 100dvh;
+  display: grid;
+  place-items: center;
+  width: min(1110px, 100%);
+  margin-inline: auto;
+}
+
+.grid {
+  display: grid;
+  gap: 3rem;
+}
+
+/* hero */
+
+.hero {
+  text-align: center;
+  display: grid;
+  gap: 1rem;
+}
+
+.title {
+  color: var(--very-dark-magenta);
+  font-weight: 700;
+  font-size: clamp(2.2rem, 5vw, 3.25rem);
+  letter-spacing: -0.02em;
+  line-height: 1.05;
+}
+
+.hero .info {
+  color: var(--dark-grayish-magenta);
+  line-height: 1.5;
+  font-size: 1.125rem;
+  max-width: 46ch;
+}
+
+/* contents */
+
+.contents {
+  display: grid;
+  gap: 1rem;
+}
+
+.contents p {
+  color: var(--very-dark-magenta);
+  font-weight: 700;
+}
+
+.content-1,
+.content-2,
+.content-3 {
+  display: grid;
+  gap: 0.8rem;
+  background: var(--light-grayish-Magenta);
+  border-radius: 0.8rem;
+  overflow: hidden;
+  text-align: center;
+  padding: 0.8rem;
+}
+
+.stars {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: .4rem;
+}
+
+.stars img {
+  width: 18px;
+  height: auto;
+}
+
+/* cards */
+
+.cards {
+  display: grid;
+  gap: 1rem;
+}
+
+.profile {
+  display: flex;
+  align-items: center;
+  margin-bottom: 2rem;
+}
+
+.profile img {
+  display: block;
+  width: 40px;
+  height: auto;
+  border-radius: 50%;
+  margin-right: 1.5rem;
+}
+
+.name {
+  margin-bottom: .5rem;
+}
+
+.status {
+  color: var(--soft-pink);
+}
+
+.card {
+  background: var(--very-dark-magenta);
+  display: grid;
+  color: var(--white);
+  border-radius: .8rem;
+  padding: 2rem;
+}
+
+.card .info {
+  line-height: 1.6;
+}
+
+@media(min-width: 900px) {
+  .grid {
+    grid-template-columns: 1.1fr 1.1fr;
+    align-items: center;
+  }
+
+  .hero {
+    text-align: left;
+    align-self: center;
+  }
+
+  .contents {
+    align-self: center;
+  }
+
+  .content-1 {
+    margin-left: 0;
+  }
+
+  .content-2 {
+    margin-left: 4rem;
+  }
+
+  .content-3 {
+    margin-left: 8rem;
+  }
+
+  .cards {
+    grid-column: 1 / -1;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 1.5rem;
+  }
+
+  .cards .card:nth-child(1) {
+    transform: translateY(0);
+  }
+
+  .cards .card:nth-child(2) {
+    transform: translateY(12px);
+  }
+
+  .cards .card:nth-child(3) {
+    transform: translateY(24px);
+  }
+}
+
+
+
+
+.attribution {
+  font-size: 11px;
+  text-align: center;
+}
+
+.attribution a {
+  color: hsl(228, 45%, 44%);
+}
